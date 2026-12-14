@@ -15,7 +15,7 @@ docker compose up --build
 Si quieres personalizar el entorno, antes de arrancar copia `.env.example` a `.env` con `Copy-Item .env.example .env` en PowerShell o `cp .env.example .env` en Linux o macOS. Los valores funcionan tal como están. Si dejas vacío `SESSION_SECRET`, el portal genera una clave aleatoria en cada arranque.
 
 1. Espera a que la terminal muestre «Portal disponible». Keycloak importa el espacio de usuarios `academia`, los roles y el cliente al iniciar. Compose espera a que el servicio indique que está listo.
-2. Abre [Portal Académico](http://localhost:3000) y pulsa **Iniciar sesión**. El navegador te llevará a [Keycloak](http://localhost:8080/realms/academia/account/).
+2. Abre [Portal Académico](http://localhost:3000) y pulsa **Iniciar sesión**. El navegador te llevará al formulario de Keycloak en `http://localhost:8080`. No hace falta abrir la consola de administración.
 3. Ingresa con una cuenta de la tabla. Al volver verás tu nombre, correo y rol.
 
 | Usuario | Contraseña | Qué puedes hacer |
@@ -53,7 +53,7 @@ docker compose up --build
 Con el portal listo, abre otra terminal en la misma carpeta. Solo para estas pruebas necesitas Node.js 24 con npm en el equipo.
 
 ```sh
-npm install
+npm ci
 npm test
 npx playwright install chromium
 npm run e2e
@@ -61,8 +61,28 @@ npm run e2e
 
 Playwright usa las dos cuentas, prueba el acceso sin sesión, verifica ambos errores de rol, envía formularios inválidos, registra una nota y comprueba su lectura en pantalla de escritorio y móvil. Después de salir vuelve a solicitar una página protegida para comprobar que reaparece el formulario de Keycloak. Cada ejecución agrega una nota de prueba en memoria.
 
+### Evidencias del recorrido
+
+En las capturas de gestión y consulta se puede seguir la misma actividad de práctica OIDC con una nota de 19,50 sobre 20. El error 403 corresponde a la estudiante intentando entrar al panel docente.
+
+Para renovar las imágenes y sus enlaces, ejecuta `npm run e2e` con ambos servicios activos. El script escribe las capturas en `docs/capturas/` al terminar las comprobaciones. Para verificar los contenedores, ejecuta `docker compose ps` y comprueba que `keycloak` esté saludable (`healthy`) y `portal` esté en ejecución.
+
 <!-- fotos -->
-Las capturas están pendientes de una ejecución completa. Cuando pase el recorrido, la prueba guardará los PNG en `docs/capturas/` y los insertará aquí.
+![Inicio](docs/capturas/Inicio.png)
+
+![Keycloak](docs/capturas/Keycloak.png)
+
+![Perfil](docs/capturas/Perfil.png)
+
+![403](docs/capturas/403.png)
+
+![Salida](docs/capturas/Salida.png)
+
+![Docente](docs/capturas/Docente.png)
+
+![Calificaciones](docs/capturas/Calificaciones.png)
+
+![Movil](docs/capturas/Movil.png)
 <!-- fin -->
 
 ## Detener y resolver problemas
