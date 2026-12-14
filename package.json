@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test tests/reglas.test.mjs",
+    "test": "node tests/reglas.test.mjs",
     "e2e": "node tests/portal.mjs"
   },
   "dependencies": {
