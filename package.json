@@ -1,0 +1,19 @@
+{
+  "name": "portal-academico",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/reglas.test.mjs",
+    "e2e": "node tests/portal.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "ejs": "^3.1.10",
+    "express-session": "^1.18.2",
+    "openid-client": "^6.8.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.0"
+  }
+}

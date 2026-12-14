@@ -1,0 +1,95 @@
+{
+  "realm": "academia",
+  "displayName": "Portal Académico",
+  "enabled": true,
+  "sslRequired": "none",
+  "internationalizationEnabled": true,
+  "supportedLocales": [
+    "es"
+  ],
+  "defaultLocale": "es",
+  "roles": {
+    "realm": [
+      {
+        "name": "estudiante"
+      },
+      {
+        "name": "docente"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "portal",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "redirectUris": [
+        "http://localhost:3000/callback"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:3000/salida"
+      },
+      "defaultClientScopes": [
+        "profile",
+        "email",
+        "roles"
+      ],
+      "protocolMappers": [
+        {
+          "name": "Roles académicos",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "id.token.claim": "true",
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "estudiante",
+      "firstName": "Ana",
+      "lastName": "Ríos",
+      "email": "estudiante@example.org",
+      "emailVerified": true,
+      "enabled": true,
+      "realmRoles": [
+        "estudiante"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Aula-2026!",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "docente",
+      "firstName": "Mateo",
+      "lastName": "Vega",
+      "email": "docente@example.org",
+      "emailVerified": true,
+      "enabled": true,
+      "realmRoles": [
+        "docente"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Clase-2026!",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}
