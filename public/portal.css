@@ -1,0 +1,30 @@
+* { box-sizing:border-box }
+body { margin:0; background:#eff5f4; color:#142f41; font:1rem/1.55 system-ui,sans-serif }
+header { background:#112f43; color:white }
+nav, main, footer { width:min(92%,960px); margin:auto }
+nav,.registro { display:flex; align-items:center; gap:1.25rem; flex-wrap:wrap; padding:1.25rem 0 }
+a { color:inherit; text-decoration:none }
+nav a:hover { text-decoration:underline }
+.marca { font-size:1.25rem; font-weight:750; margin-right:auto }
+main { margin-top:7vh; background:white; padding:clamp(1.2rem,6vw,4rem); border-radius:20px; border-top:6px solid #0d8b78; box-shadow:0 18px 50px #1438480c; overflow-wrap:anywhere }
+small,dt { color:#086c60; font-weight:700; letter-spacing:.06em; text-transform:uppercase }
+h1 { font-size:clamp(2rem,5vw,3.6rem); line-height:1.1; margin:.45em 0; letter-spacing:-.045em }
+p,dd { color:#42596a; font-size:1.15rem; max-width:52ch; margin:0 0 1.5rem }
+button,.boton { cursor:pointer; display:inline-block; font:inherit; font-weight:650; padding:.7rem 1.2rem; background:#076e61; color:white; border:0; border-radius:9px }
+button:hover,.boton:hover { background:#09544c }
+.salir { background:transparent; border:1px solid #9ac2c8; padding:.4rem .85rem }
+.registro { align-items:end }
+label { flex:1 1 180px; font-weight:600 }
+input { display:block; width:100%; padding:.65rem; border:1px solid #9db1ba; border-radius:8px; font:inherit; margin-top:.35rem }
+table { width:100%; border-collapse:collapse; text-align:left }
+th,td { border-bottom:1px solid #dae6e5; padding:.9rem }
+th { background:#eff7f6 }
+tr > :last-child { text-align:right; white-space:nowrap; font-weight:700; color:#076e61 }
+footer { color:#536977; padding:2rem 0 }
+@media(max-width:600px) {
+  nav { gap:.8rem; font-size:.9rem }
+  .marca { width:100% }
+  main { margin-top:1.25rem }
+  th,td { padding:.6rem .35rem }
+  label { flex-basis:100% }
+}
